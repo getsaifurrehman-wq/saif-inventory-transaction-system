@@ -1,0 +1,6 @@
+*.exe
+*.out
+*.o
+*.tmp
+novatech_app
+test_runner
