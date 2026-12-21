@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech Supplies - Inventory Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header>
+    <div><h1>NovaTech Supplies</h1><p>Dual-Warehouse Inventory &amp; Transaction Management Dashboard</p></div>
+    <div>Report Generated: 2026-12-21 12:01:34</div>
+  </header>
+  <nav aria-label="Dashboard Sections">
+    <a href="#summary">Summary</a>
+    <a href="#warehouses">Warehouses &amp; Valuation</a>
+    <a href="#inventory">Product Inventory</a>
+    <a href="#restocking">Restocking Recommendations</a>
+    <a href="#transactions">Recent Transactions</a>
+  </nav>
+  <main>
+    <section id="summary" class="cards">
+      <div class="card"><span>Total Products</span><h2>12</h2></div>
+      <div class="card"><span>Total Available Units</span><h2>111</h2></div>
+      <div class="card"><span>In Stock</span><h2>6</h2></div>
+      <div class="card"><span>Low Stock</span><h2>5</h2></div>
+      <div class="card"><span>Out of Stock</span><h2>1</h2></div>
+      <div class="card"><span>Total Valuation</span><h2>Rs. 649350.00</h2></div>
+    </section>
+    <section id="warehouses" class="two-col">
+      <div class="panel"><h2>Warehouse Valuation Breakdown</h2><div class="table-wrap"><table>
+        <thead><tr><th>Warehouse</th><th>Inventory Value</th></tr></thead>
+        <tbody>
+          <tr><td>Warehouse A</td><td>Rs. 268950.00</td></tr>
+          <tr><td>Warehouse B</td><td>Rs. 380400.00</td></tr>
+          <tr><td><strong>Combined Total</strong></td><td><strong>Rs. 649350.00</strong></td></tr>
+        </tbody>
+      </table></div></div>
+      <div class="panel"><h2>Holding Extremes</h2><div class="table-wrap"><table>
+        <thead><tr><th>Metric</th><th>Product</th><th>Holding Value</th></tr></thead>
+        <tbody>
+          <tr><td>Highest-Value Holding</td><td>NT-102 - 24-Inch IPS Monitor</td><td>Rs. 288000.00</td></tr>
+          <tr><td>Lowest-Value Holding</td><td>NT-109 - 65W GaN Fast Charger</td><td>Rs. 0.00</td></tr>
+        </tbody>
+      </table></div></div>
+    </section>
+    <section id="inventory" class="panel"><h2>Product Inventory</h2><div class="table-wrap">
+      <tr><th>ID</th><th>Product Name</th><th>Category</th><th>Unit Price</th><th>Warehouse A</th><th>Warehouse B</th><th>Combined</th><th>Min Threshold</th><th>Status</th></tr>
+      
+        <tr><td>NT-101</td><td>Mechanical Keyboard</td><td>Peripherals</td><td>Rs. 2500.00</td><td>18</td><td>7</td><td>25</td><td>10</td><td><span class="badge in">In Stock</span></td></tr>
+        <tr><td>NT-102</td><td>24-Inch IPS Monitor</td><td>Displays</td><td>Rs. 18000.00</td><td>4</td><td>12</td><td>16</td><td>8</td><td><span class="badge in">In Stock</span></td></tr>
+        <tr><td>NT-103</td><td>USB-C Multiport Dock</td><td>Accessories</td><td>Rs. 4500.00</td><td>0</td><td>9</td><td>9</td><td>8</td><td><span class="badge in">In Stock</span></td></tr>
+        <tr><td>NT-104</td><td>Wireless Optical Mouse</td><td>Peripherals</td><td>Rs. 1200.00</td><td>1</td><td>1</td><td>2</td><td>10</td><td><span class="badge low">Low Stock</span></td></tr>
+        <tr><td>NT-105</td><td>4-Port USB 3.0 Hub</td><td>Accessories</td><td>Rs. 900.00</td><td>2</td><td>1</td><td>3</td><td>8</td><td><span class="badge low">Low Stock</span></td></tr>
+        <tr><td>NT-106</td><td>Noise-Cancel Headset</td><td>Audio</td><td>Rs. 3500.00</td><td>1</td><td>1</td><td>2</td><td>5</td><td><span class="badge low">Low Stock</span></td></tr>
+        <tr><td>NT-107</td><td>1080p HD Webcam</td><td>Peripherals</td><td>Rs. 3200.00</td><td>5</td><td>5</td><td>10</td><td>10</td><td><span class="badge in">In Stock</span></td></tr>
+        <tr><td>NT-108</td><td>1TB NVMe External SSD</td><td>Storage</td><td>Rs. 14500.00</td><td>6</td><td>4</td><td>10</td><td>6</td><td><span class="badge in">In Stock</span></td></tr>
+        <tr><td>NT-109</td><td>65W GaN Fast Charger</td><td>Power</td><td>Rs. 2800.00</td><td>0</td><td>0</td><td>0</td><td>6</td><td><span class="badge out">Out of Stock</span></td></tr>
+        <tr><td>NT-110</td><td>Wi-Fi 6 Dual Router</td><td>Networking</td><td>Rs. 9500.00</td><td>3</td><td>2</td><td>5</td><td>6</td><td><span class="badge low">Low Stock</span></td></tr>
+        <tr><td>NT-111</td><td>HDMI 2.1 Braided Cable</td><td>Cables</td><td>Rs. 650.00</td><td>15</td><td>12</td><td>27</td><td>10</td><td><span class="badge in">In Stock</span></td></tr>
+        <tr><td>NT-112</td><td>Laptop Cooling Stand</td><td>Accessories</td><td>Rs. 2100.00</td><td>2</td><td>0</td><td>2</td><td>5</td><td><span class="badge low">Low Stock</span></td></tr>
+      
+    
+    <section id="restocking" class="panel"><h2>Prioritised Restocking Recommendations</h2><div class="table-wrap">
+      <tr><th>Priority</th><th>Product</th><th>Current</th><th>Min</th><th>Shortage</th><th>Est. Cost</th><th>Reason</th></tr>
+      
+        <tr><td>#1</td><td>NT-109 - 65W GaN Fast Charger</td><td>0</td><td>6</td><td>6</td><td>Rs. 16800.00</td><td>Out of stock (0 units) - highest urgency; warehouse shortage (A=0, B=0)</td></tr>
+        <tr><td>#2</td><td>NT-104 - Wireless Optical Mouse</td><td>2</td><td>10</td><td>8</td><td>Rs. 9600.00</td><td>Below minimum threshold (2/10); warehouse shortage (A=1, B=1)</td></tr>
+        <tr><td>#3</td><td>NT-105 - 4-Port USB 3.0 Hub</td><td>3</td><td>8</td><td>5</td><td>Rs. 4500.00</td><td>Below minimum threshold (3/8); warehouse shortage (A=2, B=1)</td></tr>
+        <tr><td>#4</td><td>NT-112 - Laptop Cooling Stand</td><td>2</td><td>5</td><td>3</td><td>Rs. 6300.00</td><td>Below minimum threshold (2/5); warehouse shortage (A=2, B=0)</td></tr>
+        <tr><td>#5</td><td>NT-106 - Noise-Cancel Headset</td><td>2</td><td>5</td><td>3</td><td>Rs. 10500.00</td><td>Below minimum threshold (2/5); warehouse shortage (A=1, B=1)</td></tr>
+        <tr><td>#6</td><td>NT-110 - Wi-Fi 6 Dual Router</td><td>5</td><td>6</td><td>1</td><td>Rs. 9500.00</td><td>Below minimum threshold (5/6); warehouse shortage (A=3, B=2)</td></tr>
+        <tr><td>#7</td><td>NT-103 - USB-C Multiport Dock</td><td>9</td><td>8</td><td>1</td><td>Rs. 4500.00</td><td>Combined stock meets threshold, but warehouse imbalance exists; warehouse shortage (A=0, B=9)</td></tr>
+      
+    
+    <section id="transactions" class="panel"><h2>Recent Transaction History</h2><div class="table-wrap">
+      <tr><th>Reference</th><th>Product</th><th>Type</th><th>Qty</th><th>From</th><th>To</th><th>Prev (A/B)</th><th>Updated (A/B)</th><th>Timestamp</th></tr>
+      
+        <tr><td colspan="9">No transactions recorded yet.</td></tr>
+      
+    
+  
+  <footer>NovaTech Supplies Inventory Management System - Generated directly from C++17 Application</footer>
+
+
