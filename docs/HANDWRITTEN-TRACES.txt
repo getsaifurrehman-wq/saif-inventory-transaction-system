@@ -1,0 +1,106 @@
+                                                         SAIF-009 Checkpoint A - Three Manual Execution Traces
+   Trace 1:    Section 6 Minimum Continuity Case and Late Correction
+ 
+Start State (Slot 0):
+                Warehouse A has 8 Keyboards (Lot KA1, exp 99), 1 Packaging unit (Lot PA1, exp 99), 0 Finished kits.
+                Warehouse B has 5 Keyboards (Lot KB1, exp 99), 0 Packaging units, 0 Finished kits.
+                No reservations yet.
+Slot 1: 
+               Order R1 wants 10 Keyboards, prefer Warehouse A.
+               Rule R01 checks stock. A has 8 and B has 5, total 13 is enough.
+               Because A is preferred, we take 8 from A (Lot KA1) and 2 from B (Lot KB1).
+After Slot 1:
+               A has 8 Keyboards (all 8 reserved for R1, 0 free) and 1 Packaging unit free.
+               B has 5 Keyboards (2 reserved for R1, 3 free) and 0 Finished kits.
+               R1 is now active with 10 Keyboards.
+Slot 2: 
+               Production demand P1 wants 4 Keyboards and 1 Packaging unit (both warehouses allowed). It makes 1 Finished kit in Warehouse B after 1 slot.
+               Rule R01 checks free stock: Keyboards free = 0 at A + 3 at B = 3 total. Needed is 4.
+               Since 3 is less than 4, R01 does not reserve anything (no partial reservation).
+               Rule R02 keeps P1 in pending status.
+Slot 3: 
+               Customer order R2 wants 1 Finished kit.
+               Finished kit stock is 0 in both A and B.
+               Rule R02 keeps R2 in pending status.
+Slot 4: 
+               Receive 1 new eligible Keyboard in Warehouse B (Lot KB2, exp 99).
+               Now B has 6 Keyboards total (2 reserved for R1, 4 free).
+               This receipt triggers R02 to check pending demands:
+               P1 needs 4 Keyboards and 1 Packaging unit. Now we have 4 free Keyboards at B and 1 free Packaging unit at A.
+               R01 reserves all 4 Keyboards and 1 Packaging unit for P1.
+               R03 starts production OP-P1 at Slot 4, uses those 4 Keyboards and 1 Packaging unit, and sets completion for Slot 5 (4 + 1).
+After Slot 4:
+               A has 8 Keyboards (all reserved for R1) and 0 Packaging units.
+               B has 2 Keyboards (both reserved for R1) and OP-P1 is running.
+               R2 is still pending.
+Slot 5:
+               Scheduled completions run first at the start of Slot 5.
+               R03 finishes OP-P1 and creates 1 Finished kit in Warehouse B (Lot FK1, exp 99).
+               This triggers R02 for R2. R01 allocates that 1 Finished kit to R2. R2 is now active.
+Slot 6: 
+               Ship R2.
+               R2 ships 1 Finished kit from Warehouse B. This is recorded as a real physical shipment.
+Final state at Slot 6:
+               Warehouse A has 8 Keyboards (all reserved for R1), 0 Packaging, 0 Finished kits.
+               Warehouse B has 2 Keyboards (all reserved for R1), 0 Packaging, 0 Finished kits .
+               R1 is still active with 10 Keyboards. R2 has 1 shipment recorded.
+               What happens on the late correction (Slot 4 receipt changed from 1 to 0)?     
+               A late correction changes Slot 4 receipt to 0 units.
+               Rule R07 goes back to Slot 4 and replays everything again:
+               At Slot 4, B only has 3 free Keyboards, which is not enough for P1 (needs 4). So P1 never starts.
+               At Slot 5, no Finished kit is produced (stock stays 0).
+               At Slot 6, R2 already has a real physical shipment of 1 Finished kit recorded, which is impossible with 0 stock.
+               Because real physical shipments cannot be deleted, R07 rejects this correction, keeps the original state, and logs a rejection record.
+
+     Trace 2: Production Chain, Lot Expiry, and Cascading Cancellation
+
+Start State:
+               Warehouse A has 5 RawChips in Lot RC1 (expires at Slot 3) and 5 RawChips in Lot RC2 (expires at Slot 10).
+               Recipe 1: 5 RawChips make 1 Board (takes 1 slot).
+               Recipe 2: 1 Board makes 1 Console (takes 1 slot).
+Slot 1:
+               Order O-EARLY (Tier 2) reserves 5 RawChips from Lot RC1.
+               Production P-BOARD (Tier 1) reserves 5 RawChips from Lot RC2 and starts OP-1 (finishes at Slot 2).
+               Production P-CONSOLE and Order O-VIP (Tier 1, wants 1 Console) stay pending.
+Slot 2:
+               OP-1 finishes and creates 1 Board (Lot BD1).
+               Rule R02 activates P-CONSOLE, which consumes Lot BD1 and starts OP-2 (finishes at Slot 3).
+Slot 3:
+               Expiry rule R04 runs before anything else at Slot 3.
+               Lot RC1 has expiry slot 3, so it expires now. O-EARLY loses its reservation on Lot RC1 and becomes unfulfillable.
+               Next at Slot 3, OP-2 finishes and creates 1 Console (Lot CN1).
+               Rule R02 activates O-VIP using Lot CN1.
+Slot 4:
+               Customer cancels O-VIP before it ships.
+               Rule R05 releases Lot CN1 (1 Console). If another pending order O-SUB was waiting for 1 Console, R02 immediately gives Lot CN1 to O-SUB.
+    
+    Trace 3: Reconstructing an Incomplete History
+
+Given Data:
+
+Slot 0: 
+               Warehouse A has 5 Keyboards (Lot K1).
+               Event E1 at Slot 1: Order O1 reserves 4 Keyboards.
+               Event E2 (slot is missing, allowed between Slot 2 and Slot 4): Receipt of 3 Keyboards at A (Lot K2Event E3 at Slot 3: Order O2 reserves 4 Keyboards.
+               Checkpoint at Slot 4: Physical Keyboards at A = 8, and both O1 and O2 are active (8 reserved total).
+               Checking Possible Slots for E2:
+               Option 1 (Put E2 at Slot 2):
+Slot 1:
+               O1 takes 4 from Lot K1 (1 free left).
+Slot 2: 
+               E2 adds 3 in Lot K2 (now 4 free total).
+Slot 3:
+               O2 takes 1 from Lot K1 + 3 from Lot K2. Both O1 and O2 are active.
+Slot 4: 
+               checkpoint matches (8 physical, 8 reserved). This branch is valid.
+               Option 2 (Put E2 at Slot 4):
+Slot 1: 
+               O1 takes 4 (1 free left).
+Slot 3: 
+               O2 needs 4, but only 1 is free, so O2 fails.
+Slot 4:
+               checkpoint fails because O2 is not active. This branch is rejected.
+Final Classification:
+               When E2 can only be at Slot 2 or Slot 4, only Slot 2 works, so the history is UNIQUE.
+               If E2 only added 1 Keyboard instead of 3, final stock would be 6 instead of 8, so no branch works -> IMPOSSIBLE.
+               If two identical receipts had missing slots and swapping them gave the exact same final state and orders -> AMBIGUOUS.
